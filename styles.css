@@ -89,3 +89,22 @@ html{scroll-padding-block-start:8rem}
 body > header{position:sticky;inset-block-start:0;z-index:30;background:var(--cream)}
 .skip:focus{z-index:50}
 @media(max-width:640px){html{scroll-padding-block-start:8.75rem}}
+
+/* Choosing a shelf moves one spine forward, like taking a book down. */
+header{position:sticky;top:0;z-index:5}.skip{z-index:12} main [id]{scroll-margin-top:8rem}
+.shelf-editorial{background:#e4d1bb;border-block:1px solid #a3857a}
+.shelf-lab{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,.9fr);gap:1.25rem clamp(1.2rem,5vw,5rem);align-items:center}.shelf-title{grid-column:1/-1}.shelf-title h2{font-size:clamp(2.6rem,6vw,6rem)}.shelf-title p{margin:.75rem 0 1.25rem}
+.shelf-board{display:grid;grid-template-columns:.88fr 1.08fr 1fr;align-items:end;gap:.45rem;border-bottom:.66rem solid #473027;padding:.8rem .75rem 0;background:linear-gradient(93deg,#b7987b,#ecd4b3 75%,#c6a788);isolation:isolate;box-shadow:0 .6rem 0 -.25rem #a58571}
+.spine{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:18rem;padding:1rem .65rem 1rem 1rem;border-radius:.25rem .6rem 0 0;box-shadow:inset 5px 0 9px #27161550, inset -3px 0 #fbedce20;background:#4a263b;color:#ffeccd;text-decoration:none;transform-origin:50% 100%;transition:transform .26s ease,box-shadow .26s ease}
+.spine:nth-child(2){background:#30493f;color:#f9efd7;min-height:20rem}.spine:nth-child(3){background:#905044;color:#fff1dd;min-height:17rem}.spine:hover,.spine[aria-pressed=true]{transform:translateY(-.83rem) rotate(-2deg);box-shadow:inset 5px 0 9px #27161550, .25rem .75rem .9rem #34231340}.spine:focus-visible{outline-offset:3px;outline-color:#1d120c}
+.spine-num{font-size:.83rem;border-bottom:1px solid #ffffff70;padding-bottom:.55rem}.spine-name{font:700 clamp(1.1rem,2.65vw,2.7rem)/1.03 Playfair,Georgia,serif;overflow-wrap:anywhere}.spine-meta{font-size:.83rem;line-height:1.35}
+.book-pages{background:#fcf2df;box-shadow:3px 3px #c7ad94,6px 6px #b28d79;min-height:16rem;border-left:.45rem solid #be9d82;padding:clamp(1.3rem,3vw,2.25rem);align-content:center;perspective:800px}.open-page{transform-origin:0 50%}.open-page h3{color:#4a263b;margin-bottom:.85rem}.open-page a{font-weight:700;text-underline-offset:.2rem}
+@media(max-width:760px){.shelf-lab{grid-template-columns:1fr}.shelf-title{grid-column:auto}.spine{min-height:12.8rem;padding:.75rem .55rem}.spine:nth-child(2){min-height:14rem}.spine:nth-child(3){min-height:12rem}.book-pages{min-height:13rem}}
+@media(prefers-reduced-motion:reduce){.spine{transition:none}.spine:hover,.spine[aria-pressed=true]{transform:none;outline:2px solid #21160f;outline-offset:-4px}}
+/* A quiet shop window, with the frame left visible around the photograph. */
+main{scroll-margin-top:8rem}
+.hero{width:min(100% - 2*clamp(1.05rem,5vw,4.6rem),82rem);margin:auto;min-height:0;padding-block:clamp(1.4rem,3.6vw,3.75rem);align-items:center;gap:clamp(1.2rem,4.4vw,4rem)}
+.hero .copy{padding:clamp(1.35rem,3.4vw,3.3rem) 0}.hero .copy h1{line-height:.98;font-size:clamp(3.5rem,7.8vw,7.55rem)}
+.hero figure{min-height:0;position:relative;align-self:auto;padding:.55rem;border:1px solid #9c7061;background:#d8b79f;box-shadow:.55rem .55rem #3c2231}
+.hero img{height:auto;aspect-ratio:5/4;object-position:60% 50%}
+@media(max-width:720px){.hero{padding-bottom:2.2rem;gap:.6rem}.hero .copy{padding:1.3rem 0 .9rem}.hero img{aspect-ratio:3/2}.hero figure{margin-right:.55rem}.hero .copy h1{font-size:clamp(3.3rem,12vw,5.65rem)}}
