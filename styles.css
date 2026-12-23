@@ -83,3 +83,9 @@ body{font-size:1.06rem}.nav{min-height:5.2rem}header{background:var(--cream);col
 .shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--border)}.shelves>*{padding:1.4rem clamp(.8rem,3vw,2.2rem) 1.6rem;text-decoration:none}.shelves>*:not(:first-child){border-left:1px solid var(--border)}.shelves h3,.shelves h2{margin-bottom:.75rem}.shelves a:hover{background:#f3e4d1}.shelves span{font-weight:700;color:var(--wine)}.shelf-detail h2{font-size:clamp(1.7rem,3.7vw,3.05rem)}.event{background:transparent}
 .intro{color:var(--berry)}.visit-grid img{width:100%;aspect-ratio:3/2;object-fit:cover}.visit-grid figcaption{font-size:.84rem;color:var(--muted);margin-top:.5rem}.site-links a{display:inline-block;padding:.45rem 0}
 @media(max-width:720px){.hero,.shelves{grid-template-columns:1fr}.hero .copy{padding-block:2.7rem}.hero figure{min-height:0}.hero figure img{aspect-ratio:3/2}.shelves>*:not(:first-child){border-left:0;border-top:1px solid var(--border)}.shelves>*{padding-inline:0}.nav .site-links{gap:.72rem}.nav{min-height:0;flex-wrap:wrap;gap:.25rem;padding-block:.65rem}.site-links a{font-size:.9rem}}
+
+/* Keep the main navigation in reach. */
+html{scroll-padding-block-start:8rem}
+body > header{position:sticky;inset-block-start:0;z-index:30;background:var(--cream)}
+.skip:focus{z-index:50}
+@media(max-width:640px){html{scroll-padding-block-start:8.75rem}}
