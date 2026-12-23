@@ -108,3 +108,17 @@ main{scroll-margin-top:8rem}
 .hero figure{min-height:0;position:relative;align-self:auto;padding:.55rem;border:1px solid #9c7061;background:#d8b79f;box-shadow:.55rem .55rem #3c2231}
 .hero img{height:auto;aspect-ratio:5/4;object-position:60% 50%}
 @media(max-width:720px){.hero{padding-bottom:2.2rem;gap:.6rem}.hero .copy{padding:1.3rem 0 .9rem}.hero img{aspect-ratio:3/2}.hero figure{margin-right:.55rem}.hero .copy h1{font-size:clamp(3.3rem,12vw,5.65rem)}}
+
+.shop-jacket{padding-block:clamp(2.6rem,7vw,6rem);border-block-end:1px solid #baa08a}.shop-jacket h1{font-size:clamp(3.2rem,8.5vw,7.8rem);max-width:13ch}.shop-jacket p{margin-top:1.25rem}
+.shop-note{margin-top:1.05rem;border-top:1px solid var(--border);color:var(--berry)}.shop-note summary{min-height:2.7rem;padding:.65rem 0;cursor:pointer;font-weight:700}.shop-note>div{padding:.6rem .7rem .8rem 1rem;background:#f3e3ce;border-inline-start:3px solid #a47966;transform-origin:0 50%}.shop-note>div p{margin:0}.shop-note[open]>div{animation:turnNote .55s cubic-bezier(.22,.76,.31,1) both}.event:target,.shelf-detail [id]:target{background:#ffedce;outline:2px solid #927058;outline-offset:3px}
+@keyframes turnNote{from{opacity:.6;transform:perspective(400px) rotateY(-11deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ main{view-transition-name:shop-main}
+ ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+ ::view-transition-old(shop-main){animation:shopOut .25s ease-out both}
+ ::view-transition-new(shop-main){animation:shopIn .52s cubic-bezier(.22,.76,.31,1) both}
+}
+@keyframes shopOut{to{opacity:0;transform:translateY(-5px)}}
+@keyframes shopIn{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.shop-note[open]>div{animation:none}}

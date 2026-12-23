@@ -3,12 +3,16 @@ const events = document.querySelectorAll("[data-kind]");
 const results = document.querySelector("#event-count");
 choices.forEach((button) => {
   button.addEventListener("click", () => {
+    const motion = typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const kind = button.dataset.eventFilter;
     choices.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
     let count = 0;
     events.forEach((item) => {
       item.hidden = kind !== "all" && item.dataset.kind !== kind;
-      if (!item.hidden) count++;
+      if (!item.hidden) {
+        if (motion && item.animate) item.animate([{opacity:.35, transform:"translateY(7px)"},{opacity:1, transform:"none"}],{duration:420,easing:"ease-out"});
+        count++;
+      }
     });
     results.textContent = count === 1 ? "Showing 1 event." : "Showing " + count + " events.";
   });
@@ -25,7 +29,7 @@ if (shelfLab) {
     pages.forEach(page => {
       const active = page.dataset.shelfPage === shelf;
       if (active && page.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && page.animate) {
-        page.animate([{ opacity: .3, transform: "rotateY(-11deg) translateX(-12px)" }, { opacity: 1, transform: "none" }], { duration: 310, easing: "cubic-bezier(.2,.7,.2,1)" });
+        page.animate([{ opacity: .3, transform: "rotateY(-11deg) translateX(-12px)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "cubic-bezier(.2,.7,.2,1)" });
       }
       page.hidden = !active;
     });
